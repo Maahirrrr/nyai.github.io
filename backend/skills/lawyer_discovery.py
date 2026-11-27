@@ -300,12 +300,12 @@ def format_lawyer_cards(lawyers: List[Dict]) -> str:
             f'    <span class="ac-badge">{l["experience"]}</span>\n'
             '  </div>\n'
             '  <div class="ac-meta">\n'
-            f'    <span>🏛️ {courts_str}</span>\n'
-            f'    <span>⚖️ {domains_str}</span>\n'
+            f'    <span class="ac-meta-item" data-icon="court">{courts_str}</span>\n'
+            f'    <span class="ac-meta-item" data-icon="practice">{domains_str}</span>\n'
             '  </div>\n'
             '  <div class="ac-ctas">\n'
-            f'    <a href="tel:{tel}" class="ac-btn ac-btn-call">📞 Call Chambers ({l["phone"]})</a>\n'
-            f'    <a href="mailto:{l["email"]}" class="ac-btn ac-btn-mail">✉️ Email Chambers</a>\n'
+            f'    <a href="tel:{tel}" class="ac-btn ac-btn-call">Call Chambers ({l["phone"]})</a>\n'
+            f'    <a href="mailto:{l["email"]}" class="ac-btn ac-btn-mail">Email Chambers</a>\n'
             '  </div>\n'
             '  <details class="ac-disclosure">\n'
             '    <summary>View Chamber Address, Bar Enrollment & Strategy</summary>\n'
@@ -320,5 +320,5 @@ def format_lawyer_cards(lawyers: List[Dict]) -> str:
         out.append(card)
         
     out.append('</div>')
-    out.append('<div style="font-size:0.67rem;color:var(--cream3);opacity:0.65;margin-top:0.35rem;font-family:var(--sans)">Bar Council of India Rule 36: Directory information provided solely for public legal awareness.</div>')
+    out.append('<p class="bci-rule-note">Bar Council of India Rule 36: Directory information provided solely for public legal awareness.</p>')
     return "\n".join(out)
